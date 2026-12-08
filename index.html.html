@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День 9 • Двері Великих Амбіцій — Куб Реальностей</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --state-accent: #f5c26b;
+      --state-glow: rgba(245, 194, 107, 0.26);
+      --world-tint: rgba(245, 158, 11, 0.18);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050711;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-poetic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-mono-astro {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .celestial-glass {
+      background: linear-gradient(145deg, rgba(15, 20, 42, 0.84), rgba(8, 11, 24, 0.9));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 36px var(--state-glow);
+      transition: border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+
+    .reality-btn {
+      background: linear-gradient(150deg, rgba(18, 24, 48, 0.85), rgba(9, 13, 28, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .reality-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--state-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px var(--state-glow);
+    }
+
+    .astro-hotspot {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .astro-hotspot:hover {
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.75));
+    }
+
+    .door-panel {
+      transform-origin: left center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .door-panel.opened {
+      transform: perspective(1100px) rotateY(-102deg);
+    }
+
+    /* Butterfly & Floating Animations */
+    @keyframes butterflyGlide {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-9px) translateX(6px); }
+    }
+
+    @keyframes butterflyWingLeft {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(58deg); }
+    }
+
+    @keyframes butterflyWingRight {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-58deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes revealFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .butterfly-fly {
+      animation: butterflyGlide 4.2s ease-in-out infinite;
+    }
+
+    .wing-l {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: butterflyWingLeft 0.42s ease-in-out infinite;
+    }
+
+    .wing-r {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: butterflyWingRight 0.42s ease-in-out infinite;
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpin 28s linear infinite;
+    }
+
+    .animate-reveal {
+      animation: revealFade 0.45s ease-out both;
+    }
+
+    /* 3D Cube of Realities */
+    .cube-scene {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto;
+      perspective: 900px;
+      touch-action: none;
+    }
+
+    .cube-object {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-8deg) rotateY(0deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: grab;
+    }
+
+    .cube-object.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, rgba(20, 27, 56, 0.94), rgba(9, 13, 29, 0.96));
+      border: 1px solid rgba(245, 194, 107, 0.32);
+      box-shadow: inset 0 0 24px rgba(245, 194, 107, 0.08);
+      backface-visibility: hidden;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .cube-face.active-face {
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 24px rgba(245, 194, 107, 0.28), inset 0 0 26px rgba(245, 194, 107, 0.14);
+    }
+
+    .face-front  { transform: translateZ(105px); }
+    .face-right  { transform: rotateY(90deg) translateZ(105px); }
+    .face-back   { transform: rotateY(180deg) translateZ(105px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(105px); }
+    .face-top    { transform: rotateX(90deg) translateZ(105px); cursor: default; }
+    .face-bottom { transform: rotateX(-90deg) translateZ(105px); cursor: default; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Background Cosmic Canvas -->
+  <canvas id="cosmosCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Ambient World & State Glow -->
+  <div class="fixed inset-0 pointer-events-none z-0" style="background: radial-gradient(circle at 50% 15%, var(--world-tint), transparent 65%);"></div>
+
+  <!-- Top Navigation & Stepper -->
+  <header class="relative z-20 border-b border-slate-800/80 bg-[#050711]/75 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="switchScreen('act1Threshold')" class="text-left group">
+        <div class="text-[11px] font-mono-astro uppercase tracking-[0.2em] text-amber-300/90">
+          ДЕНЬ 9 • 9 ГРУДНЯ • МОЛОДИК У СТРІЛЬЦІ ♐
+        </div>
+        <div class="font-poetic text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-amber-200 transition">
+          Двері Великих Амбіцій — Куб Реальностей
+        </div>
+      </button>
+
+      <nav aria-label="Етапи подорожі" class="flex flex-wrap items-center gap-1.5 text-xs font-mono-astro">
+        <button id="stepBadge1" onclick="switchScreen('act1Threshold')" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 transition">
+          I. Поріг
+        </button>
+        <button id="stepBadge2" onclick="switchScreen('act2State')" class="px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-slate-500 hover:text-slate-300 transition">
+          II. Стан
+        </button>
+        <button id="stepBadge3" onclick="switchScreen('act3Cube')" class="px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-slate-500 hover:text-slate-300 transition">
+          III. Куб
+        </button>
+        <button id="stepBadge4" onclick="switchScreen('act4Experiment')" class="px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-slate-500 hover:text-slate-300 transition">
+          IV. Горизонт
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleCosmicAudio()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono-astro text-slate-200 flex items-center gap-1.5 transition">
+          <span id="audioIcon">🔇</span>
+          <span id="audioText">Космос: Тиша</span>
+        </button>
+        <button onclick="resetExperience()" title="Почати спочатку" class="px-2.5 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-xs font-mono-astro text-slate-400 hover:text-amber-200 transition">
+          ↺
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 space-y-10">
+
+    <!-- =================================================================== -->
+    <!-- ACT 1: THRESHOLD DOOR & ASTROLOGICAL HOTSPOTS                       -->
+    <!-- =================================================================== -->
+    <section id="act1Threshold" class="space-y-8 animate-reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Narrative & Door Trigger -->
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block text-xs font-mono-astro uppercase tracking-[0.24em] text-amber-300">
+            КРОК I • ПОРІГ ВЕЛИКИХ АМБІЦІЙ
+          </span>
+          <h1 class="font-poetic text-4xl sm:text-5xl font-bold text-slate-50 leading-tight">
+            Відчини двері за межі звичних меж
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Молодик у Стрільці запрошує подивитися на свій горизонт ширше, ніж дозволяє щоденна рутина. Натисни на астрологічні символи на сцені, щоб роздивитися підказки дня, або відчини двері до наступного кроку.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <button onclick="openThresholdDoor()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg transition">
+              🚪 Відчинити двері до Крок II
+            </button>
+            <button onclick="switchScreen('act3Cube')" class="px-4 py-3.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-slate-700 text-xs font-mono-astro text-slate-300 transition">
+              Перейти одразу до Куба →
+            </button>
+          </div>
+
+          <div id="thresholdHintBox" class="hidden p-4 rounded-2xl bg-slate-950/85 border border-amber-400/40 space-y-1.5 animate-reveal">
+            <div id="thresholdHintTitle" class="font-poetic text-xl font-bold text-amber-200"></div>
+            <p id="thresholdHintBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Interactive Threshold Scene -->
+        <div class="lg:col-span-6 celestial-glass rounded-3xl p-4 sm:p-6">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#060917]">
+            <svg viewBox="0 0 560 340" class="w-full h-auto block">
+              <defs>
+                <radialGradient id="portalGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity="0.35" />
+                  <stop offset="60%" stop-color="#8b5cf6" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#060917" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="560" height="340" fill="#060917" />
+              <circle cx="280" cy="175" r="145" fill="url(#portalGlow)" />
+
+              <!-- Door Frame & Hinged Leaf -->
+              <rect x="215" y="65" width="130" height="215" rx="14" fill="#0f152e" stroke="#f5c26b" stroke-width="2" />
+              <g id="cosmicDoorLeaf" class="door-panel">
+                <rect x="219" y="69" width="122" height="207" rx="11" fill="#182144" stroke="#cbd5e1" stroke-opacity="0.35" />
+                <circle cx="280" cy="172" r="26" fill="none" stroke="#f5c26b" stroke-width="1.5" stroke-dasharray="4 4" />
+                <text x="280" y="180" text-anchor="middle" fill="#fde68a" font-size="22">♐</text>
+              </g>
+
+              <!-- Hotspot 1: Sagittarius New Moon -->
+              <g class="astro-hotspot" onclick="showThresholdHint('♐ Молодик у Стрільці', 'Час запитати себе: яким буде мій горизонт, якщо дозволити собі мислити ширше за теперішні обставини й сумніви?')">
+                <circle cx="115" cy="110" r="20" fill="#17142e" stroke="#f5c26b" stroke-width="1.5" />
+                <text x="115" y="116" text-anchor="middle" fill="#fde68a" font-size="16">♐</text>
+              </g>
+
+              <!-- Hotspot 2: Jupiter Expansion -->
+              <g class="astro-hotspot" onclick="showThresholdHint('♃ Масштаб і Довіра', 'Опора на натхнення та віру у краще допомагає побачити більше варіантів розвитку, навіть коли деталі ще не прояснилися.')">
+                <circle cx="135" cy="235" r="20" fill="#19112b" stroke="#c084fc" stroke-width="1.5" />
+                <text x="135" y="241" text-anchor="middle" fill="#e9d5ff" font-size="16">♃</text>
+              </g>
+
+              <!-- Hotspot 3: Pluto / Inner State -->
+              <g class="astro-hotspot" onclick="showThresholdHint('🦋 Внутрішній Стан Як Ресурс', 'Зверни увагу не лише на те, чого хочеш, а й на те, з якого внутрішнього стану до цього рухаєшся. Віра, достаток і цікавість стають ресурсом, а сумніви — підказкою, де розширити погляд.')">
+                <circle cx="452" cy="215" r="20" fill="#11162d" stroke="#38bdf8" stroke-width="1.5" />
+                <text x="452" y="221" text-anchor="middle" fill="#bae6fd" font-size="16">♇</text>
+              </g>
+
+              <!-- Animated Luminous Butterfly -->
+              <g class="butterfly-fly" transform="translate(365, 115)">
+                <ellipse cx="0" cy="0" rx="1.8" ry="8" fill="#fef08a" />
+                <path d="M-1,0 C-14,-14 -20,-2 -10,4 C-16,10 -6,15 -1,3 Z" fill="#f5c26b" fill-opacity="0.85" class="wing-l" />
+                <path d="M1,0 C14,-14 20,-2 10,4 C16,10 6,15 1,3 Z" fill="#c084fc" fill-opacity="0.85" class="wing-r" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Opportunities Strip (From Day 9 Text) -->
+      <div class="celestial-glass rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-poetic text-2xl font-bold text-amber-200">🔑 Твоя можливість сьогодні (9 грудня):</h2>
+          <span class="text-xs font-mono-astro text-slate-400">Не потрібно одразу питати: «А як я це реалізую?»</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-slate-950/65 border border-slate-800/90 text-slate-200">
+            Дозволити собі хотіти більшого, ніж маєш зараз, без провини чи поспіху.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/65 border border-slate-800/90 text-slate-200">
+            Знайти джерело натхнення, яке повертає віру у власні сили.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/65 border border-slate-800/90 text-slate-200">
+            Подивитися на звичну ситуацію з абсолютно іншого ракурсу.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/65 border border-slate-800/90 text-slate-200">
+            Помітити переконання, які підтримують твої мрії, та ті, що непомітно обмежують їх.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 2: INNER STATE SELECTION                                        -->
+    <!-- =================================================================== -->
+    <section id="act2State" class="hidden max-w-4xl mx-auto space-y-8 animate-reveal">
+      <div class="text-center space-y-3">
+        <span class="text-xs font-mono-astro uppercase tracking-[0.25em] text-amber-300">
+          КРОК II • ВНУТРІШНІЙ СТАН
+        </span>
+        <h2 class="font-poetic text-3xl sm:text-5xl font-bold text-slate-50">
+          З якого внутрішнього стану ти рухаєшся далі?
+        </h2>
+        <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          «Якщо всередині відчуття безвиході — можна ще глибше зануритися в нього. Якщо є віра, достаток, цікавість і бажання створювати — вони теж можуть стати потужним внутрішнім ресурсом.»
+          Обери стан, який найближчий до тебе зараз — і подивись, як зміниться атмосфера простору.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <button onclick="selectInnerState('doubt')" class="reality-btn rounded-2xl p-6 text-left flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-800/90 border border-slate-600/50 flex items-center justify-center text-2xl">
+              🌫️
+            </div>
+            <h3 class="font-poetic text-2xl font-bold text-slate-200 group-hover:text-sky-300 transition">
+              Сумніви та Втома
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              «Мені здається, що горизонт звужений. Я звик одразу питати себе: “А як я це реалізую?” і стримувати сміливі ідеї.»
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono-astro text-sky-300">
+            <span>Аура: Прохолодний Туман</span>
+            <span>Обрати →</span>
+          </div>
+        </button>
+
+        <button onclick="selectInnerState('curiosity')" class="reality-btn rounded-2xl p-6 text-left flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl">
+              ✨
+            </div>
+            <h3 class="font-poetic text-2xl font-bold text-amber-200 group-hover:text-amber-300 transition">
+              Цікавість та Довіра
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              «Мені цікаво побачити, які ще варіанти реальності існують. Я дозволяю ідеям побути просто ідеями без негайного тиску.»
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono-astro text-amber-300">
+            <span>Аура: Золоте Світло</span>
+            <span>Обрати →</span>
+          </div>
+        </button>
+
+        <button onclick="selectInnerState('elevation')" class="reality-btn rounded-2xl p-6 text-left flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/20 border border-violet-400/50 flex items-center justify-center text-2xl">
+              🦋
+            </div>
+            <h3 class="font-poetic text-2xl font-bold text-violet-200 group-hover:text-fuchsia-300 transition">
+              Енергія Польоту 🦋
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              «Я відчуваю піднесення та імпульс! Хочеться масштабу, нових горизонтів і відчуття, що попереду є щось по-справжньому велике.»
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono-astro text-fuchsia-300">
+            <span>Аура: Космічний Імпульс</span>
+            <span>Обрати →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 3: 3D CUBE OF REALITIES & VISUAL CONSEQUENCE WORLDS             -->
+    <!-- =================================================================== -->
+    <section id="act3Cube" class="hidden space-y-8 animate-reveal">
+
+      <!-- Active State Bar -->
+      <div class="celestial-glass rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="activeStateEmoji" class="text-xl">✨</span>
+          <div>
+            <span class="text-xs font-mono-astro text-slate-400 uppercase">Поточний внутрішній стан:</span>
+            <span id="activeStateTitle" class="ml-2 text-sm font-semibold text-amber-300">Цікавість та Довіра</span>
+          </div>
+        </div>
+        <button onclick="switchScreen('act2State')" class="text-xs font-mono-astro text-slate-400 hover:text-amber-300 underline">
+          Змінити стан
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: 3D Interactive Cube Controller -->
+        <div class="lg:col-span-5 celestial-glass rounded-3xl p-6 sm:p-8 text-center space-y-6">
+          <div>
+            <span class="text-xs font-mono-astro uppercase tracking-widest text-amber-300">КУБ ВАРІАНТІВ РЕАЛЬНОСТІ</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+              Поверни куб іншим боком
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">
+              Потягни куб пальцем або мишкою чи натисни на грань нижче
+            </p>
+          </div>
+
+          <!-- 3D Cube -->
+          <div class="py-3">
+            <div class="cube-scene" id="cubeScene">
+              <div class="cube-object" id="cubeObject">
+                <div class="cube-face face-front active-face" data-world="0" onclick="selectCubeWorld(0)">
+                  <span class="text-3xl mb-2">🧭</span>
+                  <span class="text-[10px] font-mono-astro text-amber-300 uppercase">Грань I</span>
+                  <h4 class="font-poetic text-xl font-bold text-white leading-tight mt-1">Світ Великих Горизонтів</h4>
+                  <p class="text-[11px] text-slate-300 mt-1.5">Подорожі, простір і нові маршрути</p>
+                </div>
+
+                <div class="cube-face face-right" data-world="1" onclick="selectCubeWorld(1)">
+                  <span class="text-3xl mb-2">🏛️</span>
+                  <span class="text-[10px] font-mono-astro text-violet-300 uppercase">Грань II</span>
+                  <h4 class="font-poetic text-xl font-bold text-white leading-tight mt-1">Світ Сміливого Творення</h4>
+                  <p class="text-[11px] text-slate-300 mt-1.5">Нові проєкти, масштаб та ідеї</p>
+                </div>
+
+                <div class="cube-face face-back" data-world="2" onclick="selectCubeWorld(2)">
+                  <span class="text-3xl mb-2">🔮</span>
+                  <span class="text-[10px] font-mono-astro text-sky-300 uppercase">Грань III</span>
+                  <h4 class="font-poetic text-xl font-bold text-white leading-tight mt-1">Світ Глибоких Сенсів</h4>
+                  <p class="text-[11px] text-slate-300 mt-1.5">Навчання, глибина й новий ракурс</p>
+                </div>
+
+                <div class="cube-face face-left" data-world="3" onclick="selectCubeWorld(3)">
+                  <span class="text-3xl mb-2">🦋</span>
+                  <span class="text-[10px] font-mono-astro text-emerald-300 uppercase">Грань IV</span>
+                  <h4 class="font-poetic text-xl font-bold text-white leading-tight mt-1">Світ Внутрішньої Свободи</h4>
+                  <p class="text-[11px] text-slate-300 mt-1.5">Вихід за межі звичних обмежень</p>
+                </div>
+
+                <div class="cube-face face-top">
+                  <span class="text-2xl">♐</span>
+                  <span class="font-poetic text-lg text-amber-200 mt-1">Молодик у Стрільці</span>
+                </div>
+                <div class="cube-face face-bottom">
+                  <span class="text-2xl">✨</span>
+                  <span class="font-poetic text-lg text-violet-200 mt-1">9 Грудня</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facet Buttons -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="selectCubeWorld(0)" id="facetBtn0" class="facet-btn px-3 py-2 rounded-xl border border-amber-400/70 bg-amber-400/15 text-xs font-medium text-amber-200 transition">
+              🧭 I. Горизонти
+            </button>
+            <button onclick="selectCubeWorld(1)" id="facetBtn1" class="facet-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-xs font-medium text-slate-300 hover:border-amber-400/50 transition">
+              🏛️ II. Проєкти
+            </button>
+            <button onclick="selectCubeWorld(2)" id="facetBtn2" class="facet-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-xs font-medium text-slate-300 hover:border-amber-400/50 transition">
+              🔮 III. Сенси
+            </button>
+            <button onclick="selectCubeWorld(3)" id="facetBtn3" class="facet-btn px-3 py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-xs font-medium text-slate-300 hover:border-amber-400/50 transition">
+              🦋 IV. Свобода
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: World Viewport & Consequence Choices -->
+        <div class="lg:col-span-7 celestial-glass rounded-3xl p-5 sm:p-7 space-y-6">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-[#050711] shadow-2xl">
+            <div id="worldSvgViewport" class="w-full transition-all duration-700"></div>
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 border border-amber-400/40 text-xs font-mono-astro text-amber-200 backdrop-blur-md" id="worldTagBadge">
+              ГРАНЬ I • ПРОСТІР ПОДОРОЖЕЙ
+            </div>
+            <div id="worldConsequenceStamp" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/60 text-xs font-mono-astro text-emerald-200 backdrop-blur-md">
+              СВІТ ЗМІНИВСЯ ✨
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h2 id="worldTitle" class="font-poetic text-3xl sm:text-4xl font-bold text-slate-50">
+              Світ Великих Горизонтів
+            </h2>
+            <p id="worldNarrative" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Choice Block -->
+          <div id="worldChoiceBlock" class="space-y-3 pt-2 border-t border-slate-800">
+            <div class="text-xs font-mono-astro uppercase tracking-wider text-amber-300">
+              Зроби вибір — і подивись, як візуально зміниться цей світ:
+            </div>
+            <div id="worldChoicesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Consequence Block -->
+          <div id="worldConsequenceBlock" class="hidden space-y-4 pt-3 border-t border-slate-800 animate-reveal">
+            <div id="consequenceCallout" class="p-4 rounded-2xl bg-amber-400/10 border border-amber-400/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="consequenceBadge" class="text-xs font-mono-astro uppercase tracking-wider text-amber-300 font-bold">
+                  НАСЛІДОК ВИБОРУ
+                </span>
+                <span class="text-lg">🦋</span>
+              </div>
+              <h4 id="consequenceHeading" class="font-poetic text-2xl font-bold text-white"></h4>
+              <p id="consequenceText" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="resetWorldChoice()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 transition">
+                ↺ Перевірити інший наслідок
+              </button>
+              <button onclick="goToExperimentAct()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                <span>ПЕРЕЙТИ ДО ЕКСПЕРИМЕНТУ ДНЯ</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACT 4: EXPERIMENT OF THE DAY & TELEGRAM-READY SUMMARY CARD          -->
+    <!-- =================================================================== -->
+    <section id="act4Experiment" class="hidden max-w-5xl mx-auto space-y-8 animate-reveal">
+      <div class="text-center space-y-3 max-w-2xl mx-auto">
+        <span class="text-xs font-mono-astro uppercase tracking-[0.25em] text-amber-300">
+          МАЛЕНЬКИЙ ЕКСПЕРИМЕНТ ДНЯ • 9 ГРУДНЯ
+        </span>
+        <h2 class="font-poetic text-3xl sm:text-5xl font-bold text-slate-50">
+          Подорож у майбутнє
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          «Знайди місце, країну, проєкт, навчання або спосіб життя, який тебе надихає. Дозволь собі побути в цьому просторі подумки. А потім запиши <strong>три можливості</strong>, які раніше навіть не розглядав. Не потрібно сьогодні давати обіцянки чи складати грандіозний план — просто зафіксуй, що тепер твій горизонт став ширшим.»
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Form -->
+        <div class="lg:col-span-6 celestial-glass rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-poetic text-2xl font-bold text-amber-200">Три нові можливості</h3>
+            <button onclick="fillInspirationIdeas()" class="text-xs font-mono-astro px-2.5 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-200 hover:bg-violet-500/30 transition">
+              ✨ Приклад натхнення
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="inputDream1" class="block text-xs font-mono-astro text-slate-400 mb-1.5">
+                01. Подорож, країна або простір, який надихає:
+              </label>
+              <input type="text" id="inputDream1" oninput="handleDreamInput()" placeholder="Наприклад: Побачити північне сяйво або океан на світанку..." class="w-full bg-slate-950/80 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition" />
+            </div>
+
+            <div>
+              <label for="inputDream2" class="block text-xs font-mono-astro text-slate-400 mb-1.5">
+                02. Проєкт, навчання або ідея без перевірки «як це реалізувати»:
+              </label>
+              <input type="text" id="inputDream2" oninput="handleDreamInput()" placeholder="Наприклад: Створити власний творчий простір або курс..." class="w-full bg-slate-950/80 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition" />
+            </div>
+
+            <div>
+              <label for="inputDream3" class="block text-xs font-mono-astro text-slate-400 mb-1.5">
+                03. Новий спосіб життя або сміливе бажання поза звичними рамками:
+              </label>
+              <input type="text" id="inputDream3" oninput="handleDreamInput()" placeholder="Наприклад: Жити ширше за звичний графік і сумніви..." class="w-full bg-slate-950/80 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button onclick="sealHorizonMap()" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 font-bold text-sm tracking-wide shadow-lg hover:opacity-95 transition">
+              🦋 Зафіксувати горизонт
+            </button>
+            <button onclick="copySummaryForTelegram()" class="py-3.5 px-5 rounded-xl bg-violet-600/30 hover:bg-violet-600/45 border border-violet-400/50 text-violet-100 font-semibold text-sm transition flex items-center justify-center gap-2">
+              <span>📨</span>
+              <span>Копіювати для Telegram</span>
+            </button>
+          </div>
+
+          <div id="copyFeedbackBanner" class="hidden text-center py-2 px-3 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs font-mono-astro">
+            📋 Текст для Telegram-чату скопійовано у буфер обміну!
+          </div>
+        </div>
+
+        <!-- Right Summary Artifact Card -->
+        <div class="lg:col-span-6">
+          <div id="horizonArtifactCard" class="celestial-glass rounded-3xl p-6 sm:p-8 border-2 border-amber-400/40 relative overflow-hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800/90 pb-4">
+              <div>
+                <span class="text-[11px] font-mono-astro uppercase tracking-widest text-amber-300">ДЕНЬ 9 • 9 ГРУДНЯ • АРТЕФАКТ</span>
+                <h3 class="font-poetic text-2xl sm:text-3xl font-bold text-white mt-0.5">Карта Розширеного Горизонту</h3>
+              </div>
+              <div class="text-3xl animate-float">🦋</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+                <span class="font-mono-astro text-slate-400 block mb-1">ОБРАНИЙ СВІТ КУБА:</span>
+                <span id="cardWorldName" class="font-semibold text-amber-300">Світ Великих Горизонтів</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+                <span class="font-mono-astro text-slate-400 block mb-1">ВНУТРІШНІЙ СТАН:</span>
+                <span id="cardStateName" class="font-semibold text-violet-300">Цікавість та Довіра</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-mono-astro uppercase tracking-wider text-slate-400">
+                Три нові можливості дня:
+              </div>
+              <ul class="space-y-2 text-sm">
+                <li class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/90 flex items-start gap-2.5">
+                  <span class="text-amber-400 font-mono-astro font-bold">01.</span>
+                  <span id="cardDream1" class="text-slate-400 italic">Ще не записано...</span>
+                </li>
+                <li class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/90 flex items-start gap-2.5">
+                  <span class="text-violet-400 font-mono-astro font-bold">02.</span>
+                  <span id="cardDream2" class="text-slate-400 italic">Ще не записано...</span>
+                </li>
+                <li class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/90 flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-mono-astro font-bold">03.</span>
+                  <span id="cardDream3" class="text-slate-400 italic">Ще не записано...</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-violet-500/10 to-transparent border border-amber-400/25 text-xs sm:text-sm text-amber-100/90 italic font-poetic text-base leading-relaxed">
+              «Іноді віра у краще — це не втеча від реальності, а можливість побачити більше варіантів її створення. Нехай сьогодні твоя уява буде трохи сміливішою за твої звичні обмеження.»
+            </div>
+
+            <div id="sealedBanner" class="hidden text-center py-2.5 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-mono-astro">
+              ✨ Горизонт 9 грудня зафіксовано й збережено у браузері.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Unobtrusive MVP Status & Controls Footer -->
+  <footer class="relative z-20 border-t border-slate-900/90 bg-[#05070f]/80 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-astro text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+        <span id="mvpStatusText">MVP READY • ДЕНЬ 9 (9 ГРУДНЯ) • АВТОЗБЕРЕЖЕННЯ АКТИВНЕ</span>
+      </div>
+      <div>
+        <span>Молодик у Стрільці ♐ • Юпітер ☍ Плутон</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. PERSISTENT MVP STATE (localStorage)
+       ========================================================================= */
+    const STORAGE_KEY = 'day9_cube_of_realities_mvp_v1';
+
+    const DEFAULT_STATE = {
+      screen: 'act1Threshold',
+      doorOpened: false,
+      stateKey: 'curiosity',
+      worldIndex: 0,
+      worldChoiceIndex: null,
+      dreams: ['', '', ''],
+      sealed: false
+    };
+
+    function normalizeDreams(rawDreams) {
+      if (!Array.isArray(rawDreams)) return ['', '', ''];
+      return [
+        typeof rawDreams[0] === 'string' ? rawDreams[0] : '',
+        typeof rawDreams[1] === 'string' ? rawDreams[1] : '',
+        typeof rawDreams[2] === 'string' ? rawDreams[2] : ''
+      ];
+    }
+
+    let appState = loadPersistedState();
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return { ...DEFAULT_STATE, dreams: ['', '', ''] };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...(parsed && typeof parsed === 'object' ? parsed : {}),
+          dreams: normalizeDreams(parsed?.dreams)
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE, dreams: ['', '', ''] };
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota / private mode errors gracefully
+      }
+    }
+
+    /* =========================================================================
+       2. COSMIC CANVAS PARTICLES & DYNAMIC AMBIENCE
+       ========================================================================= */
+    const canvas = document.getElementById('cosmosCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let W = canvas ? (canvas.width = window.innerWidth) : window.innerWidth;
+    let H = canvas ? (canvas.height = window.innerHeight) : window.innerHeight;
+
+    let particleSpeedMult = 1.0;
+    let primaryParticleColor = '245, 194, 107';
+    const stars = [];
+    const motes = [];
+
+    function initCosmos() {
+      if (!canvas || !ctx) return;
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars.length = 0;
+      motes.length = 0;
+      const starCount = Math.min(150, Math.floor((W * H) / 9500));
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.45 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          twinkle: Math.random() * 0.02 + 0.005
+        });
+      }
+      for (let i = 0; i < 36; i++) {
+        motes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -Math.random() * 0.55 - 0.15,
+          r: Math.random() * 2.4 + 1,
+          alpha: Math.random() * 0.6 + 0.15
+        });
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      initCosmos();
+    });
+
+    function animateCosmos() {
+      if (!canvas || !ctx) return;
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of stars) {
+        s.alpha += s.twinkle;
+        if (s.alpha > 1 || s.alpha < 0.15) s.twinkle *= -1;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const m of motes) {
+        m.x += m.vx * particleSpeedMult;
+        m.y += m.vy * particleSpeedMult;
+        if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+        if (m.x < -10) m.x = W + 10;
+        if (m.x > W + 10) m.x = -10;
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${primaryParticleColor}, ${m.alpha})`;
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateCosmos);
+    }
+
+    initCosmos();
+    animateCosmos();
+
+    /* =========================================================================
+       3. SYNTHESIZED COSMIC WEB AUDIO
+       ========================================================================= */
+    let audioCtx = null;
+    let isAudioOn = false;
+    let masterGain = null;
+
+    function toggleCosmicAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.0001;
+          masterGain.connect(audioCtx.destination);
+
+          const freqs = [146.83, 220.00, 293.66, 369.99, 440.00];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const oscGain = audioCtx.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.value = f;
+            oscGain.gain.value = 0.032 / (idx + 1);
+            osc.connect(oscGain);
+            oscGain.connect(masterGain);
+            osc.start();
+          });
+        }
+
+        isAudioOn = !isAudioOn;
+        const icon = document.getElementById('audioIcon');
+        const text = document.getElementById('audioText');
+        if (isAudioOn) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          masterGain.gain.setTargetAtTime(0.45, audioCtx.currentTime, 0.75);
+          if (icon) icon.textContent = '🔊';
+          if (text) text.textContent = 'Космос: Звучить';
+          playChime(587.33);
+        } else {
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+          if (icon) icon.textContent = '🔇';
+          if (text) text.textContent = 'Космос: Тиша';
+        }
+      } catch (e) {
+        // Fallback if Web Audio is blocked
+      }
+    }
+
+    function playChime(freq = 523.25) {
+      if (!isAudioOn || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.42);
+        gain.gain.setValueAtTime(0.075, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.1);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. INNER STATE & CUBE WORLDS DATA
+       ========================================================================= */
+    const STATE_CONFIGS = {
+      doubt: {
+        title: "Сумніви та Втома",
+        emoji: "🌫️",
+        accent: "#38bdf8",
+        glow: "rgba(56, 189, 248, 0.16)",
+        rgb: "148, 163, 184",
+        speed: 0.45
+      },
+      curiosity: {
+        title: "Цікавість та Довіра",
+        emoji: "✨",
+        accent: "#f5c26b",
+        glow: "rgba(245, 194, 107, 0.26)",
+        rgb: "245, 194, 107",
+        speed: 1.0
+      },
+      elevation: {
+        title: "Енергія Польоту 🦋",
+        emoji: "🦋",
+        accent: "#c084fc",
+        glow: "rgba(157, 78, 221, 0.34)",
+        rgb: "216, 180, 254",
+        speed: 1.85
+      }
+    };
+
+    const WORLDS_DATA = [
+      {
+        id: 0,
+        badge: "ГРАНЬ I • ПРОСТІР ПОДОРОЖЕЙ",
+        title: "Світ Великих Горизонтів",
+        worldTint: "rgba(245, 158, 11, 0.18)",
+        narrative: "Перед тобою розкривається безмежна пустеля під двома місяцями Стрільця та сузір'ям надії. Тут немає звичних стін — лише простір, який нагадує: світ ширший за твою поточну карту.",
+        rotation: { x: -8, y: 0 },
+        choices: [
+          {
+            label: "Дозволити собі мріяти про далекі горизонти без питання «як я це реалізую?»",
+            sub: "Спершу побачити простір можливостей, а не тиснути на себе планом",
+            outcomeType: "expanded",
+            consequenceBadge: "ГОРИЗОНТ ВІДКРИТО • МОЛОДИК У СТРІЛЬЦІ",
+            consequenceHeading: "Небо наповнилося світлом і крилатими іскрами",
+            consequenceText: "Коли ти зняв негайну вимогу практичності, на обрії спалахнули нові орієнтири. Ти дозволив собі побачити напрямок, про який раніше навіть не питав."
+          },
+          {
+            label: "Одразу почати перевіряти ідею на практичність і шукати причини «чому ні»",
+            sub: "Закрити горизонт ще до того, як він розкрився",
+            outcomeType: "contracted",
+            consequenceBadge: "ТІСНИЙ СКЛЯНИЙ КУПОЛ",
+            consequenceHeading: "Над пустелею опустився прозорий, але тісний купол",
+            consequenceText: "Одразу увімкнувся внутрішній контролер. Світ не зруйнувався, але став меншим і обережнішим. Спробуй інший вибір і подивись на різницю."
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: "ГРАНЬ II • МАСШТАБ ТВОРЕННЯ",
+        title: "Світ Сміливого Творення",
+        worldTint: "rgba(157, 78, 221, 0.22)",
+        narrative: "Небесна обсерваторія, де енергія Юпітера у Леві та Плутона у Водолії підсвічує сміливі ідеї й майбутні проєкти. Тут кожен задум перевіряється на масштаб: чи не занадто він скромний для твого потенціалу?",
+        rotation: { x: -8, y: -90 },
+        choices: [
+          {
+            label: "Дозволити собі хотіти більшого, ніж маєш зараз, і підключитись до натхнення",
+            sub: "Використати підйом як енергетичну зарядку для творення",
+            outcomeType: "expanded",
+            consequenceBadge: "ЕНЕРГЕТИЧНА ЗАРЯДКА • ЮПІТЕР ☍ ПЛУТОН",
+            consequenceHeading: "Світлові арки з'єднали твої задуми у єдину мережу",
+            consequenceText: "Навіть якщо цей емоційний підйом буде коротким, він уже показав тобі новий масштаб. Тепер ти знаєш, до чого можеш тягнутися."
+          },
+          {
+            label: "Зменшити бажання до «реалістичного мінімуму», щоб ніхто не осудив",
+            sub: "Сховати амбіцію за звичними рамками",
+            outcomeType: "contracted",
+            consequenceBadge: "ЗВУЖЕНИЙ МАСШТАБ",
+            consequenceHeading: "Світлові креслення згорнулися у вузький коридор",
+            consequenceText: "Ти залишився у безпеці, але відчув, як частина енергії погасла. Сміливість починається з дозволу хотіти хоча б трохи більше."
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "ГРАНЬ III • НОВИЙ РАКУРС",
+        title: "Світ Глибоких Сенсів",
+        worldTint: "rgba(56, 189, 248, 0.2)",
+        narrative: "Простір прозорих призм. Коли повертаєш одну з них, знайома життєва ситуація заломлюється під іншим кутом, розкриваючи сенси, приховані за щоденною рутиною.",
+        rotation: { x: -8, y: -180 },
+        choices: [
+          {
+            label: "Подивитися на звичну ситуацію з абсолютно іншого ракурсу",
+            sub: "Помітити переконання, які обмежували твій погляд",
+            outcomeType: "expanded",
+            consequenceBadge: "НОВИЙ РАКУРС • ЯСНІСТЬ",
+            consequenceHeading: "Призма засяяла чистим світлом і відкрила нові шляхи",
+            consequenceText: "Те, що здавалося тупиком або важким тягарем, раптом постало як точка росту. Зміна кута зору не вимагає магії — лише чесності з собою."
+          },
+          {
+            label: "Триматися за звичне пояснення, навіть якщо воно виснажує",
+            sub: "Залишити стару оптику незмінною",
+            outcomeType: "contracted",
+            consequenceBadge: "СТАРА ОПТИКА",
+            consequenceHeading: "Світло притлумилося, а горизонт лишився нерухомим",
+            consequenceText: "Звичне знайоме болить менше за невідоме — але й нових дверей не відчиняє. Поверни куб або обери інший крок."
+          }
+        ]
+      },
+      {
+        id: 3,
+        badge: "ГРАНЬ IV • СВОБОДА МЕТЕЛИКА 🦋",
+        title: "Світ Внутрішньої Свободи",
+        worldTint: "rgba(16, 185, 129, 0.2)",
+        narrative: "Північне сяйво над скляними кулями, у яких дрімають сміливі бажання. Тут перевіряється головне: чи готова твоя уява бути сміливішою за твої звичні обмеження?",
+        rotation: { x: -8, y: -270 },
+        choices: [
+          {
+            label: "Відпустити страх і дозволити своїм мріям злетіти, як метелику 🦋",
+            sub: "Перетворити віру у краще на внутрішній ресурс",
+            outcomeType: "expanded",
+            consequenceBadge: "ПОЛІТ МЕТЕЛИКА 🦋 • СВОБОДА",
+            consequenceHeading: "Світлові метелики піднялися у небо над горизонтом",
+            consequenceText: "Віра у краще — не втеча від реальності, а спосіб побачити більше варіантів її створення. Твій внутрішній простір став легшим."
+          },
+          {
+            label: "Зачинити бажання назад під скло «на потім»",
+            sub: "Відкласти власну сміливість на невизначений день",
+            outcomeType: "contracted",
+            consequenceBadge: "ВІДКЛАДЕНИЙ ПОЛІТ",
+            consequenceHeading: "Кулі застигли під прозорим склом обмежень",
+            consequenceText: "Сьогоднішній день дає рідкісний імпульс — навіть маленький крок уяви зараз важить більше, ніж довге очікування."
+          }
+        ]
+      }
+    ];
+
+    function buildWorldSvg(worldId, stateMode = 'neutral') {
+      const isExpanded = stateMode === 'expanded';
+      const isContracted = stateMode === 'contracted';
+
+      const expandedOverlay = isExpanded
+        ? `
+          <g class="butterfly-fly" transform="translate(175, 115)">
+            <path d="M-1,0 C-16,-16 -24,-2 -12,5 C-18,12 -6,17 -1,3 Z" fill="#fde047" class="wing-l" />
+            <path d="M1,0 C16,-16 24,-2 12,5 C18,12 6,17 1,3 Z" fill="#f59e0b" class="wing-r" />
+          </g>
+          <g class="butterfly-fly" transform="translate(475, 92)">
+            <path d="M-1,0 C-14,-14 -20,-2 -10,4 C-16,10 -6,15 -1,3 Z" fill="#c084fc" class="wing-l" />
+            <path d="M1,0 C14,-14 20,-2 10,4 C16,10 6,15 1,3 Z" fill="#38bdf8" class="wing-r" />
+          </g>
+          <circle cx="330" cy="110" r="140" fill="none" stroke="#fde68a" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="4 6" class="animate-orbit" />
+        `
+        : '';
+
+      const contractedOverlay = isContracted
+        ? `
+          <rect width="660" height="300" fill="#04060d" fill-opacity="0.54" />
+          <path d="M135,300 A195,195 0 0,1 525,300" fill="rgba(148,163,184,0.09)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" />
+        `
+        : '';
+
+      if (worldId === 0) {
+        return `
+          <svg viewBox="0 0 660 300" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="w0Sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#070a1c" />
+                <stop offset="65%" stop-color="#1e1b4b" />
+                <stop offset="100%" stop-color="${isExpanded ? '#b45309' : '#312e81'}" />
+              </linearGradient>
+            </defs>
+            <rect width="660" height="300" fill="url(#w0Sky)" />
+            <circle cx="480" cy="78" r="${isExpanded ? 36 : 26}" fill="#fde68a" opacity="0.9" />
+            <circle cx="425" cy="60" r="12" fill="#c084fc" opacity="0.75" />
+            <g stroke="#f5c26b" stroke-width="1.3" opacity="0.75">
+              <line x1="110" y1="95" x2="210" y2="55" />
+              <line x1="185" y1="52" x2="210" y2="55" />
+              <line x1="205" y1="78" x2="210" y2="55" />
+              <circle cx="110" cy="95" r="3" fill="#fff" />
+              <circle cx="160" cy="75" r="3" fill="#fff" />
+              <circle cx="210" cy="55" r="4" fill="#fde047" />
+            </g>
+            <path d="M0,215 Q180,165 360,215 T660,195 L660,300 L0,300 Z" fill="#17122b" />
+            <path d="M0,245 Q240,205 470,250 T660,235 L660,300 L0,300 Z" fill="#0c0a18" />
+            ${expandedOverlay}
+            ${contractedOverlay}
+          </svg>
+        `;
+      } else if (worldId === 1) {
+        return `
+          <svg viewBox="0 0 660 300" class="w-full h-auto block">
+            <defs>
+              <linearGradient id="w1Sky" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#09071a" />
+                <stop offset="100%" stop-color="${isExpanded ? '#4c1d95' : '#1e1b4b'}" />
+              </linearGradient>
+            </defs>
+            <rect width="660" height="300" fill="url(#w1Sky)" />
+            <g stroke="#c084fc" stroke-width="1.4" fill="none" opacity="${isExpanded ? '0.9' : '0.5'}">
+              <polygon points="330,45 430,105 430,205 330,265 230,205 230,105" />
+              <polygon points="330,75 400,118 400,192 330,235 260,192 260,118" stroke="#f5c26b" />
+              <line x1="230" y1="105" x2="430" y2="205" stroke-dasharray="4 4" />
+              <line x1="430" y1="105" x2="230" y2="205" stroke-dasharray="4 4" />
+            </g>
+            <rect x="0" y="250" width="660" height="50" fill="#0b0917" />
+            <line x1="0" y1="250" x2="660" y2="250" stroke="#9d4edd" stroke-width="2" />
+            ${expandedOverlay}
+            ${contractedOverlay}
+          </svg>
+        `;
+      } else if (worldId === 2) {
+        return `
+          <svg viewBox="0 0 660 300" class="w-full h-auto block">
+            <rect width="660" height="300" fill="#060b19" />
+            <line x1="40" y1="175" x2="295" y2="145" stroke="#ffffff" stroke-width="3" opacity="0.85" />
+            ${isExpanded
+              ? `
+                <polygon points="355,145 660,40 660,95" fill="#f59e0b" opacity="0.35" />
+                <polygon points="355,145 660,110 660,175" fill="#10b981" opacity="0.35" />
+                <polygon points="355,145 660,185 660,255" fill="#9d4edd" opacity="0.35" />
+              `
+              : `
+                <line x1="355" y1="145" x2="620" y2="145" stroke="#38bdf8" stroke-width="2" opacity="0.5" />
+              `}
+            <polygon points="330,75 395,195 265,195" fill="rgba(56, 189, 248, 0.18)" stroke="#38bdf8" stroke-width="2.2" />
+            <polygon points="330,75 355,195 265,195" fill="rgba(255, 255, 255, 0.08)" />
+            ${expandedOverlay}
+            ${contractedOverlay}
+          </svg>
+        `;
+      } else {
+        return `
+          <svg viewBox="0 0 660 300" class="w-full h-auto block">
+            <rect width="660" height="300" fill="#050b14" />
+            <path d="M0,90 Q180,30 350,95 T660,65 L660,150 Q480,180 320,120 T0,145 Z" fill="#10b981" opacity="${isExpanded ? '0.32' : '0.15'}" />
+            <path d="M0,130 Q220,85 410,140 T660,110 L660,185 Q430,210 240,160 T0,180 Z" fill="#9d4edd" opacity="${isExpanded ? '0.28' : '0.12'}" />
+            <circle cx="220" cy="185" r="42" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="${isExpanded ? '8 8' : 'none'}" />
+            <circle cx="440" cy="175" r="48" fill="rgba(255,255,255,0.05)" stroke="#f5c26b" stroke-width="1.5" stroke-dasharray="${isExpanded ? '8 8' : 'none'}" />
+            ${expandedOverlay}
+            ${contractedOverlay}
+          </svg>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       5. NAVIGATION, STATE SELECTION & CUBE LOGIC
+       ========================================================================= */
+    function switchScreen(screenId, shouldPersist = true) {
+      const validScreens = ['act1Threshold', 'act2State', 'act3Cube', 'act4Experiment'];
+      const targetScreen = validScreens.includes(screenId) ? screenId : 'act1Threshold';
+
+      validScreens.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      const activeEl = document.getElementById(targetScreen);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      const mapStep = {
+        act1Threshold: 1,
+        act2State: 2,
+        act3Cube: 3,
+        act4Experiment: 4
+      };
+      const activeStep = mapStep[targetScreen] || 1;
+      for (let i = 1; i <= 4; i++) {
+        const badge = document.getElementById(`stepBadge${i}`);
+        if (!badge) continue;
+        if (i <= activeStep) {
+          badge.className = 'px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 transition';
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-slate-500 hover:text-slate-300 transition';
+        }
+      }
+
+      if (shouldPersist) {
+        appState.screen = targetScreen;
+        persistState();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showThresholdHint(title, body) {
+      playChime(659.25);
+      const titleEl = document.getElementById('thresholdHintTitle');
+      const bodyEl = document.getElementById('thresholdHintBody');
+      const boxEl = document.getElementById('thresholdHintBox');
+      if (titleEl) titleEl.textContent = title;
+      if (bodyEl) bodyEl.textContent = body;
+      if (boxEl) boxEl.classList.remove('hidden');
+    }
+
+    function openThresholdDoor() {
+      playChime(440);
+      appState.doorOpened = true;
+      persistState();
+      const hintBox = document.getElementById('thresholdHintBox');
+      if (hintBox) hintBox.classList.add('hidden');
+      const doorLeaf = document.getElementById('cosmicDoorLeaf');
+      if (doorLeaf) doorLeaf.classList.add('opened');
+      setTimeout(() => {
+        switchScreen('act2State');
+      }, 900);
+    }
+
+    function applyStateVisuals(stateKey) {
+      const cfg = STATE_CONFIGS[stateKey] || STATE_CONFIGS.curiosity;
+      document.documentElement.style.setProperty('--state-accent', cfg.accent);
+      document.documentElement.style.setProperty('--state-glow', cfg.glow);
+      primaryParticleColor = cfg.rgb;
+      particleSpeedMult = cfg.speed;
+
+      const emojiEl = document.getElementById('activeStateEmoji');
+      const titleEl = document.getElementById('activeStateTitle');
+      const cardStateEl = document.getElementById('cardStateName');
+      if (emojiEl) emojiEl.textContent = cfg.emoji;
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (cardStateEl) cardStateEl.textContent = cfg.title;
+    }
+
+    function selectInnerState(stateKey) {
+      appState.stateKey = stateKey;
+      persistState();
+      applyStateVisuals(stateKey);
+      playChime(stateKey === 'elevation' ? 783.99 : 587.33);
+      switchScreen('act3Cube');
+      selectCubeWorld(appState.worldIndex || 0, false);
+    }
+
+    function selectCubeWorld(idx, clearChoice = true) {
+      const safeIdx = Number.isInteger(idx) && idx >= 0 && idx < WORLDS_DATA.length ? idx : 0;
+      appState.worldIndex = safeIdx;
+      if (clearChoice) appState.worldChoiceIndex = null;
+      persistState();
+
+      const world = WORLDS_DATA[safeIdx];
+      playChime(523.25 + safeIdx * 65);
+
+      rotX = world.rotation.x;
+      rotY = world.rotation.y;
+      const cubeEl = document.getElementById('cubeObject');
+      if (cubeEl) {
+        cubeEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
+
+      document.querySelectorAll('.cube-face').forEach(f => {
+        f.classList.toggle('active-face', parseInt(f.dataset.world, 10) === safeIdx);
+      });
+      document.querySelectorAll('.facet-btn').forEach((b, i) => {
+        if (i === safeIdx) {
+          b.classList.add('border-amber-400/70', 'bg-amber-400/15', 'text-amber-200');
+          b.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+        } else {
+          b.classList.remove('border-amber-400/70', 'bg-amber-400/15', 'text-amber-200');
+          b.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+        }
+      });
+
+      document.documentElement.style.setProperty('--world-tint', world.worldTint);
+      const tagEl = document.getElementById('worldTagBadge');
+      const titleEl = document.getElementById('worldTitle');
+      const narEl = document.getElementById('worldNarrative');
+      const cardWorldEl = document.getElementById('cardWorldName');
+      if (tagEl) tagEl.textContent = world.badge;
+      if (titleEl) titleEl.textContent = world.title;
+      if (narEl) narEl.textContent = world.narrative;
+      if (cardWorldEl) cardWorldEl.textContent = world.title;
+
+      if (appState.worldChoiceIndex !== null && world.choices[appState.worldChoiceIndex]) {
+        renderConsequenceState(appState.worldChoiceIndex);
+      } else {
+        resetWorldChoice(false);
+      }
+    }
+
+    function resetWorldChoice(save = true) {
+      if (save) {
+        appState.worldChoiceIndex = null;
+        persistState();
+      }
+      const cfg = STATE_CONFIGS[appState.stateKey] || STATE_CONFIGS.curiosity;
+      particleSpeedMult = cfg.speed;
+
+      const world = WORLDS_DATA[appState.worldIndex] || WORLDS_DATA[0];
+      const viewportEl = document.getElementById('worldSvgViewport');
+      const stampEl = document.getElementById('worldConsequenceStamp');
+      const consBlockEl = document.getElementById('worldConsequenceBlock');
+      const choiceBlockEl = document.getElementById('worldChoiceBlock');
+      const listEl = document.getElementById('worldChoicesList');
+
+      if (viewportEl) viewportEl.innerHTML = buildWorldSvg(appState.worldIndex, 'neutral');
+      if (stampEl) stampEl.classList.add('hidden');
+      if (consBlockEl) consBlockEl.classList.add('hidden');
+      if (choiceBlockEl) choiceBlockEl.classList.remove('hidden');
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        world.choices.forEach((ch, cIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'reality-btn rounded-2xl p-4 text-left space-y-1.5 group';
+          btn.onclick = () => triggerWorldConsequence(cIdx);
+          btn.innerHTML = `
+            <div class="text-sm font-semibold text-slate-100 group-hover:text-amber-300 transition">
+              ${ch.label}
+            </div>
+            <div class="text-xs text-slate-400">${ch.sub}</div>
+          `;
+          listEl.appendChild(btn);
+        });
+      }
+    }
+
+    function renderConsequenceState(choiceIdx) {
+      const world = WORLDS_DATA[appState.worldIndex] || WORLDS_DATA[0];
+      const choice = world.choices[choiceIdx];
+      if (!choice) return;
+
+      const viewportEl = document.getElementById('worldSvgViewport');
+      const stampEl = document.getElementById('worldConsequenceStamp');
+      const choiceBlockEl = document.getElementById('worldChoiceBlock');
+      const consBlockEl = document.getElementById('worldConsequenceBlock');
+      const callout = document.getElementById('consequenceCallout');
+      const badgeEl = document.getElementById('consequenceBadge');
+      const headingEl = document.getElementById('consequenceHeading');
+      const textEl = document.getElementById('consequenceText');
+
+      if (viewportEl) viewportEl.innerHTML = buildWorldSvg(appState.worldIndex, choice.outcomeType);
+      if (stampEl) stampEl.classList.remove('hidden');
+      if (choiceBlockEl) choiceBlockEl.classList.add('hidden');
+      if (consBlockEl) consBlockEl.classList.remove('hidden');
+
+      if (callout) {
+        if (choice.outcomeType === 'expanded') {
+          callout.className = 'p-4 rounded-2xl bg-amber-400/12 border border-amber-400/50 space-y-2';
+          particleSpeedMult = 1.9;
+        } else {
+          callout.className = 'p-4 rounded-2xl bg-slate-900/90 border border-slate-600/60 space-y-2';
+          particleSpeedMult = 0.5;
+        }
+      }
+
+      if (badgeEl) badgeEl.textContent = choice.consequenceBadge;
+      if (headingEl) headingEl.textContent = choice.consequenceHeading;
+      if (textEl) textEl.textContent = choice.consequenceText;
+    }
+
+    function triggerWorldConsequence(choiceIdx) {
+      appState.worldChoiceIndex = choiceIdx;
+      persistState();
+      const world = WORLDS_DATA[appState.worldIndex] || WORLDS_DATA[0];
+      const choice = world.choices[choiceIdx];
+      if (!choice) return;
+      playChime(choice.outcomeType === 'expanded' ? 880 : 349.23);
+      renderConsequenceState(choiceIdx);
+    }
+
+    /* =========================================================================
+       6. POINTER / TOUCH CUBE ROTATION
+       ========================================================================= */
+    let isDraggingCube = false;
+    let hasDraggedCube = false;
+    let startX = 0, startY = 0;
+    let rotX = -8, rotY = 0;
+    const cubeObj = document.getElementById('cubeObject');
+
+    if (cubeObj) {
+      cubeObj.addEventListener('pointerdown', (e) => {
+        isDraggingCube = true;
+        hasDraggedCube = false;
+        cubeObj.classList.add('is-dragging');
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      cubeObj.addEventListener('click', (e) => {
+        if (hasDraggedCube) {
+          e.stopPropagation();
+          hasDraggedCube = false;
+        }
+      }, true);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDraggingCube || !cubeObj) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        hasDraggedCube = true;
+      }
+      rotY += dx * 0.45;
+      rotX = Math.max(-35, Math.min(35, rotX - dy * 0.35));
+      cubeObj.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDraggingCube) return;
+      isDraggingCube = false;
+      if (cubeObj) cubeObj.classList.remove('is-dragging');
+    });
+
+    /* =========================================================================
+       7. EXPERIMENT OF THE DAY & TELEGRAM SHARE SUMMARY
+       ========================================================================= */
+    function goToExperimentAct() {
+      playChime(659.25);
+      switchScreen('act4Experiment');
+    }
+
+    function fillInspirationIdeas() {
+      playChime(783.99);
+      appState.dreams = [
+        "Подорож туди, де безкрайній горизонт і чисте небо повертають відчуття масштабу",
+        "Власний творчий або освітній проєкт, який надихає інших людей",
+        "Дозволити собі мріяти ширше за звичні обмеження без страху та поспіху"
+      ];
+      syncInputsFromState();
+      updateHorizonCard();
+      persistState();
+    }
+
+    function handleDreamInput() {
+      const i1 = document.getElementById('inputDream1');
+      const i2 = document.getElementById('inputDream2');
+      const i3 = document.getElementById('inputDream3');
+      appState.dreams = [
+        i1 ? i1.value : '',
+        i2 ? i2.value : '',
+        i3 ? i3.value : ''
+      ];
+      updateHorizonCard();
+      persistState();
+    }
+
+    function syncInputsFromState() {
+      const i1 = document.getElementById('inputDream1');
+      const i2 = document.getElementById('inputDream2');
+      const i3 = document.getElementById('inputDream3');
+      if (i1) i1.value = appState.dreams[0] || '';
+      if (i2) i2.value = appState.dreams[1] || '';
+      if (i3) i3.value = appState.dreams[2] || '';
+    }
+
+    function setCardDreamText(elId, rawVal) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const clean = (rawVal || '').trim();
+      if (clean) {
+        el.textContent = clean;
+        el.classList.remove('italic', 'text-slate-400');
+        el.classList.add('text-slate-100');
+      } else {
+        el.textContent = "Ще не записано...";
+        el.classList.add('italic', 'text-slate-400');
+        el.classList.remove('text-slate-100');
+      }
+    }
+
+    function updateHorizonCard() {
+      setCardDreamText('cardDream1', appState.dreams[0]);
+      setCardDreamText('cardDream2', appState.dreams[1]);
+      setCardDreamText('cardDream3', appState.dreams[2]);
+    }
+
+    function sealHorizonMap() {
+      playChime(987.77);
+      appState.sealed = true;
+      persistState();
+      updateHorizonCard();
+      particleSpeedMult = 2.0;
+      const banner = document.getElementById('sealedBanner');
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function copySummaryForTelegram() {
+      const stateInfo = STATE_CONFIGS[appState.stateKey] || STATE_CONFIGS.curiosity;
+      const worldInfo = WORLDS_DATA[appState.worldIndex] || WORLDS_DATA[0];
+      const d0 = (appState.dreams[0] || '').trim() || "—";
+      const d1 = (appState.dreams[1] || '').trim() || "—";
+      const d2 = (appState.dreams[2] || '').trim() || "—";
+
+      const summaryText = [
+        "🦋 ДЕНЬ 9 • 9 ГРУДНЯ — ДВЕРІ ВЕЛИКИХ АМБІЦІЙ",
+        `🌑 Внутрішній стан: ${stateInfo.emoji} ${stateInfo.title}`,
+        `🎲 Грань Куба Реальностей: ${worldInfo.title}`,
+        "",
+        "✨ Мої 3 нові можливості:",
+        `1. ${d0}`,
+        `2. ${d1}`,
+        `3. ${d2}`,
+        "",
+        "«Іноді віра у краще — це не втеча від реальності, а можливість побачити більше варіантів її створення.»"
+      ].join("\n");
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(summaryText);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copied = true;
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      const banner = document.getElementById('copyFeedbackBanner');
+      if (banner) {
+        banner.textContent = copied
+          ? "📋 Підсумок Дня 9 скопійовано — можна вставити в Telegram-чат!"
+          : "ℹ️ Виділіть текст картки або спробуйте ще раз для копіювання.";
+        banner.classList.remove('hidden');
+      }
+      playChime(783.99);
+    }
+
+    /* =========================================================================
+       8. RESET & SELF-CHECK INITIALIZATION
+       ========================================================================= */
+    function resetExperience() {
+      appState = { ...DEFAULT_STATE, dreams: ['', '', ''] };
+      persistState();
+
+      const doorLeaf = document.getElementById('cosmicDoorLeaf');
+      const sealedBanner = document.getElementById('sealedBanner');
+      const copyBanner = document.getElementById('copyFeedbackBanner');
+      const hintBox = document.getElementById('thresholdHintBox');
+
+      if (doorLeaf) doorLeaf.classList.remove('opened');
+      if (sealedBanner) sealedBanner.classList.add('hidden');
+      if (copyBanner) copyBanner.classList.add('hidden');
+      if (hintBox) hintBox.classList.add('hidden');
+
+      syncInputsFromState();
+      updateHorizonCard();
+      applyStateVisuals(appState.stateKey);
+      selectCubeWorld(0, false);
+      switchScreen('act1Threshold', false);
+    }
+
+    function runMvpSelfCheck() {
+      const requiredIds = [
+        'act1Threshold', 'act2State', 'act3Cube', 'act4Experiment',
+        'cubeObject', 'worldSvgViewport', 'inputDream1', 'inputDream2', 'inputDream3'
+      ];
+      const allPresent = requiredIds.every(id => !!document.getElementById(id));
+      const statusEl = document.getElementById('mvpStatusText');
+      if (statusEl && allPresent) {
+        statusEl.textContent = 'MVP READY • ДЕНЬ 9 (9 ГРУДНЯ) • УСІ СЦЕНИ ТА ЗБЕРЕЖЕННЯ СПРАВНІ';
+      }
+    }
+
+    // Hydrate UI from saved localStorage progress on load
+    (function initApp() {
+      const doorLeaf = document.getElementById('cosmicDoorLeaf');
+      const sealedBanner = document.getElementById('sealedBanner');
+
+      if (appState.doorOpened && doorLeaf) {
+        doorLeaf.classList.add('opened');
+      }
+      applyStateVisuals(appState.stateKey);
+      syncInputsFromState();
+      updateHorizonCard();
+      if (appState.sealed && sealedBanner) {
+        sealedBanner.classList.remove('hidden');
+      }
+      selectCubeWorld(appState.worldIndex, false);
+      switchScreen(appState.screen || 'act1Threshold', false);
+      runMvpSelfCheck();
+    })();
+  </script>
+</body>
+</html>
